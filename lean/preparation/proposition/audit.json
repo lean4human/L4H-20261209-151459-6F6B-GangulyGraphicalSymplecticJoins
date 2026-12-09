@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field with four elements qualifies, as do larger characteristic-two fields. The two-element field discussed in Example 6.8(5) falls outside the size condition.",
+      "clause": "qualifying-field-and-closure-question",
+      "conclusion": "The affirmative proposition says there is a qualifying field over which at least one of the two operators preserves representability for every eligible input. Its negation excludes both laws over every qualifying field.",
+      "definitions": "CharP F 2 fixes the field characteristic. An injection Fin 4 ↪ F is precisely the existence of four pairwise distinct elements. The closed target uses Lean Type for F.",
+      "dependencies": "Question 9.2 supplies the characteristic, size and two operations. Definitions 2.9 and 2.10 supply the meaning of representability in the universal predicates.",
+      "hypotheses": "Each closure law applies over a characteristic-two field with at least four elements. Both factor representations use the chosen field, which may be finite or infinite.",
+      "nonvacuity": "The finite field with four elements witnesses the field conditions. Two one-vertex edgeless graphs with their sole vertices designated witness the eligibility conditions over every such field.",
+      "quantifiers": "The field and its Field and CharP structures are existentially bound outside the disjunction. Each branch quantifies over all eligible inputs and roots over that same field.",
+      "scope_and_credit": "Ganguly asks about two preservation laws. The frozen affirmative target tests whether either law holds over any qualifying field. TrureTuring refutes both pointwise and separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root types require a vertex in each input. Fin (m + 1) covers every possible positive right vertex count. Empty edge sets, disconnected graphs and isolated roots are permitted.",
+      "clause": "rooted-factors-and-shared-field",
+      "conclusion": "For each eligible pair and each root choice, the graphical symplectic matroid of the graph returned by the fixed operation is representable over the same F.",
+      "definitions": "Finite vertex and edge sets can be labelled by Fin types. The two incidence functions record undirected endpoints and retain a distinct identifier for every edge.",
+      "dependencies": "The finite multigraph convention is in §2.4, and definitions of the input and output representability predicates use Definitions 2.9 and 2.10.",
+      "hypotheses": "The roots are arbitrary vertices of the two graphs. Each graph must have a representation over F, with its own rank and matrix. The graph class allows loops and parallel edges.",
+      "nonvacuity": "A one-vertex graph with no edges has the empty Chow marking as its basis and a rank-zero isotropic representation over any field. Its vertex supplies a root.",
+      "quantifiers": "Preserves binds all four size parameters, both endpoint lists and both root labels universally. Each input representability hypothesis has its own rank and matrix witnesses.",
+      "scope_and_credit": "The quantification implements the arbitrary rooted input pairs implicit in Ganguly’s two operations. Relabelling vertex and edge sets preserves connectivity, cycle parity and the paired-minor test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex has one vertex, zero edges and no cycles. A loop contributes two incidences to its vertex, and two parallel IDs can form a connected cycle of length two.",
+      "clause": "chow-independence",
+      "conclusion": "A marking is Chow-independent exactly when every component is an acyclic tree or is unicyclic and its unique cycle has odd starred-edge count.",
+      "definitions": "An Option Bool chooses no copy, the unstarred copy or the starred copy of each edge ID. Joined uses all cuts constant on selected edges. IsCycle finds nonempty connected edge subsets with degree two at all incident vertices.",
+      "dependencies": "The definitions use the conventions of §2.4 and the component test of Definition 2.10. Corollary 3.5 extends Chow’s result to multigraphs with loops.",
+      "hypotheses": "The endpoint lists may give the same endpoints to separate edge IDs or use the same vertex at both ends. A marking assigns each edge at most one sign.",
+      "nonvacuity": "The empty marking yields only isolated vertices, or no vertices in the empty graph, and always passes. A marking selecting a single starred loop also passes.",
+      "quantifiers": "Chow tests Good at every vertex. Components are counted on the spanning subgraph of the selected edge IDs, so every component is tested and isolated vertices are included.",
+      "scope_and_credit": "The test encodes the Chow independence criterion as stated by Ganguly, including his multigraph convention and extension to graphs containing loops.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank-zero case permits the empty row family and the empty admissible minor, with determinant one. One edge contributes two paired columns even when it is a loop.",
+      "clause": "isotropic-representation",
+      "conclusion": "A matrix represents the matroid when it is isotropic and every admissible k-column determinant is nonzero exactly when the marking is independent of maximum size k.",
+      "definitions": "The paired columns of H are indexed by E × Bool. Isotropic sums the entrywise terms in XZᵀ − ZXᵀ for every pair of rows. fromColumns converts a signed listing into a marking.",
+      "dependencies": "Definition 2.9 specifies the row space, isotropy and basis minors. Definition 2.10 specifies the independent sets whose maximum cardinality is used for the rank.",
+      "hypotheses": "The matrix has k independent rows over F. Its columns encode the two signs of each edge. Injective edge listings describe precisely the admissible k-column sets.",
+      "nonvacuity": "For an edgeless graph the rank-zero matrix meets the isotropy and basis requirements. For a single starred loop the one-row matrix with unstarred entry zero and starred entry one is a representation.",
+      "quantifiers": "Representable existentially binds k and H. ChowRank requires attainment at k and an upper bound for every independent marking. Represents tests all injective k-edge listings and all sign tuples.",
+      "scope_and_credit": "Ganguly’s representation definition fixes the rank and the signed edge bases. Testing every ordering is equivalent to the set-based test since column permutation preserves whether the determinant vanishes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A right graph with one vertex has no other right vertex labels to append. Its incident loops become loops at the left root and still have their original separate edge IDs.",
+      "clause": "one-sum",
+      "conclusion": "For this branch, the graphical symplectic matroid of the graph with the two designated vertices identified is required to be F-representable for all eligible inputs.",
+      "definitions": "The right root is swapped to the last label, which is mapped to the left root by Fin.lastCases. Other right labels occupy the appended block. Fin.append retains the disjoint edge IDs.",
+      "dependencies": "This branch combines the root identification of Question 9.2 with Preserves and the Definition 2.9 and 2.10 interpretation of Representable.",
+      "hypotheses": "Both finite multigraphs have designated vertices and are representable over F in the sense of Definition 2.9. The definitions retain loops and parallel edges in either factor.",
+      "nonvacuity": "Two rooted one-vertex edgeless graphs are representable inputs and their one-sum is representable. The pinned refutation supplies representable looped factors with a nonrepresentable one-sum.",
+      "quantifiers": "The one-sum branch ranges over every eligible pair and every choice of the two roots in the fixed field. The field and operation are chosen before the input pair.",
+      "scope_and_credit": "Question 9.2 poses the law. Example 6.8(5) exhibits a positive instance over F₄ and a failure over F₂. The pinned TrureTuring result disproves this branch over every qualifying field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Loops and parallel edges from the two input graphs retain distinct IDs. The new edge joins different vertex blocks and is the only edge between those blocks, so it is a bridge even for disconnected factors.",
+      "clause": "bridge-join",
+      "conclusion": "The graphical symplectic matroid of the disjoint union with one fresh root-to-root edge is required to be F-representable for all eligible inputs.",
+      "definitions": "Fin.castAdd and Fin.natAdd embed the two vertex sets in disjoint blocks. Two Fin.append calls retain both edge blocks and give the last edge endpoints at the two roots.",
+      "dependencies": "The construction interprets the bridge clause of Question 9.2 using Definition 2.9 for the same-field representation and Definition 2.10 for the expanded graph.",
+      "hypotheses": "Both graphical symplectic matroids are representable over one qualifying F, and each designated vertex belongs to its own finite multigraph.",
+      "nonvacuity": "Joining rooted single vertices with no edges gives a single bridge whose matroid has rank one. The one-row matrix with both paired entries one represents it over F.",
+      "quantifiers": "The bridge branch ranges over every eligible pair and both arbitrary roots over its fixed field. The choice of a uniform closure law precedes the graph and vertex choices.",
+      "scope_and_credit": "Ganguly’s Example 6.8(1) gives a representable dumbbell over F₂, and its matrix also works over characteristic-two extensions. TrureTuring supplies the field-uniform counterexample to bridge closure.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f4af1f86fabef480b427ba7ed03e42d655f3bd55200d31eae78fa3f372828be",
+  "repository": "lean4human/L4H-20261209-151459-6F6B-GangulyGraphicalSymplecticJoins",
+  "reviewer_operation": "site-review-Oi837KjTwFWyRZ-pIeFfmfuTh30GyEKzh279P59nF9Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 9.2 on printed page 39 contains both the 1-sum and bridge clauses. The frozen README records the field condition and shared input representation assumptions, and states both laws with arbitrary roots. The target quantifies over finite labelled multigraphs, uses the paper’s signed-edge independence and isotropic representation definitions, and implements each join separately. The paper asks the two preservation questions without a symbolic field quantifier. The frozen manuscript and the pinned upstream claim encode the existence of a qualifying field supporting either law. Refuting this proposition excludes each law over every qualifying field in the domain. Example 6.8 supplies specific joins and a failure over the excluded two-element field. The distinct questions in Remark 2.7, Question 9.1 and Question 9.3 have their own source coordinates.",
+  "source_digest": "32f08031ed048123747c1a9c5e6836c610291c9ec69812df02748c2f3b3572fe",
+  "target_id": "proposition"
+}
