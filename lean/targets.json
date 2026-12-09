@@ -24,6 +24,30 @@
           "value": "这两项闭性关系到图辛拟阵的可表示性判定能否沿公共顶点或桥分解为较小图上的判定。"
         }
       },
+      "review": {
+        "boundary_cases": "A root implies a nonempty vertex set. Edgeless graphs and isolated roots remain eligible. Loops and parallel edges may yield cycles of length one and two. The field with two elements is excluded.",
+        "correspondence": {
+          "conclusion": "The frozen affirmative target asks whether there exists a qualifying field and an operation in Question 9.2 whose join always has a representable graphical symplectic matroid over that field.",
+          "correspondence": "The two Preserves branches implement root identification and addition of one fresh bridge, respectively. The existential disjunction of universal laws follows the frozen manuscript and the pinned upstream claim.",
+          "definitions": "Section 2.4 and Definitions 2.9 and 2.10 specify finite multigraphs with loops and parallel edges, Chow independence on admissible signed edge sets and isotropic matrix representability.",
+          "hypotheses": "A qualifying field has characteristic two and at least four elements. Both finite rooted input multigraphs must be representable over this field.",
+          "reviewer": "site-review-Oi837KjTwFWyRZ-pIeFfmfuTh30GyEKzh279P59nF9Q",
+          "scope": "The paper poses a preservation question for each operation across the class of fields. The frozen formulation asks whether any field supports either law. A negative answer supplies a negative answer to each clause over every qualifying field in the quantified domain.",
+          "source_statement": "Ganguly, arXiv:2611.01241v2, §9, Question 9.2 on printed page 39, asks whether representability in characteristic two over fields of at least four elements is preserved under 1-sums and joins by a bridge."
+        },
+        "dependencies": "The target imports Mathlib for finite label types, finite sets, matrices and fields. The mathematical definitions come from §2.4 and Definitions 2.9 and 2.10. TrureTuring is used by the separate disproof candidate.",
+        "domains": "Finite incidence multigraphs are labelled by Fin types and include loops, parallel edges and disconnected factors. The field quantifier uses Lean Type and allows both finite and infinite fields.",
+        "evidence": {
+          "audit_sha256": "93e38ea2e50597ec161bd8326d3ec9fd4be5d8a05d511c370c6791b0f06abe4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f4af1f86fabef480b427ba7ed03e42d655f3bd55200d31eae78fa3f372828be"
+        },
+        "nonvacuity": "Fields and representable rooted inputs exist. The paper gives individual positive joins, and the pinned declaration provides the same pair of eligible looped factors refuting both laws over each qualifying field.",
+        "preparer": "site-publication-183ae3ee7189d42f06c56d1b4bd63b91ca7e84b6",
+        "reviewer": "site-review-Oi837KjTwFWyRZ-pIeFfmfuTh30GyEKzh279P59nF9Q",
+        "source_sha256": "32f08031ed048123747c1a9c5e6836c610291c9ec69812df02748c2f3b3572fe",
+        "target_digest": "404eb1712d487cee4d7ea76c9e6110f4e1f3f321cbbfcb936580d2a160e6c9e3"
+      },
       "source": {
         "authors": [
           "Sayantan Ganguly"
@@ -34,7 +58,7 @@
         "revision": "183ae3ee7189d42f06c56d1b4bd63b91ca7e84b6",
         "sha256": "32f08031ed048123747c1a9c5e6836c610291c9ec69812df02748c2f3b3572fe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "404eb1712d487cee4d7ea76c9e6110f4e1f3f321cbbfcb936580d2a160e6c9e3"
     }
   }
