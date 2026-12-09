@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-151459-6F6B-GangulyGraphicalSymplecticJoins",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(F\\) be a field of characteristic \\(2\\) with at least four elements. For a finite multigraph \\(G\\), write \\(\\mathcal S(G)\\) for Chow's graphical symplectic matroid. Take two finite multigraphs with an arbitrary designated vertex in each, and suppose both of their graphical symplectic matroids are representable over the same field \\(F\\).\n\nA \\(1\\)-sum identifies the two designated vertices in the disjoint union and keeps all the original edge IDs. A bridge join keeps the two vertex sets disjoint and adds one new edge between the designated vertices.\n\nQuestion 9.2 asks about preservation under each operation. Is there any such field \\(F\\) over which the \\(1\\)-sum is \\(F\\)-representable for every such pair and choice of vertices, or over which the bridge join is \\(F\\)-representable for every such pair and choice of vertices? In each case, it is the graphical symplectic matroid of the resulting graph whose representability is required.",
+          "title": "Do 1-sums or bridge joins preserve graphical symplectic matroid representability? (Ganguly, Question 9.2)",
+          "value": "A closure law would let representability tests for graphical symplectic matroids combine answers for smaller graphs across a shared vertex or a bridge."
+        },
+        "zh": {
+          "statement": "设 \\(F\\) 是特征为 \\(2\\) 且至少有四个元素的域。对有限多重图 \\(G\\)，记 \\(\\mathcal S(G)\\) 为 Chow 的图辛拟阵。取两个有限多重图，各任取一个指定顶点，并假设两图的图辛拟阵都可在同一个域 \\(F\\) 上表示。\n\n\\(1\\)-和把不交并中的两个指定顶点识别为同一顶点，并保留所有原有边的编号。桥连接保留两图的顶点集互不相交，并在两个指定顶点之间添加一条新边。\n\n问题 9.2 分别询问这两种操作是否保持可表示性。是否存在这样的域 \\(F\\)，使对每一对满足上述条件的图和指定顶点，其 \\(1\\)-和的图辛拟阵都可在 \\(F\\) 上表示，或者使所有这类桥连接的图辛拟阵都可在 \\(F\\) 上表示？",
+          "title": "1-和或桥连接是否保持图辛拟阵的可表示性？（Ganguly，问题 9.2）",
+          "value": "这两项闭性关系到图辛拟阵的可表示性判定能否沿公共顶点或桥分解为较小图上的判定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sayantan Ganguly"
+        ],
+        "locator": "arXiv:2611.01241v2, §9, Question 9.2 (p. 39), both the 1-sum clause and the bridge-join clause. Definitions 2.9–2.10 (pp. 9–10).",
+        "path": "README.md",
+        "prior_credit": "Ganguly gives individual representable joins and a 1-sum counterexample over F₂ in Example 6.8. In the pinned TrureTuring module, question_nine_two uses the same pair of rooted factors over each qualifying field: a triangle with loops at two vertices, rooted at the third, and a single vertex with a loop. Both factors are representable in every such field and neither join is. The declaration result refutes claim.",
+        "revision": "183ae3ee7189d42f06c56d1b4bd63b91ca7e84b6",
+        "sha256": "32f08031ed048123747c1a9c5e6836c610291c9ec69812df02748c2f3b3572fe"
+      },
+      "state": "preparing",
+      "target_digest": "404eb1712d487cee4d7ea76c9e6110f4e1f3f321cbbfcb936580d2a160e6c9e3"
+    }
+  }
 }
